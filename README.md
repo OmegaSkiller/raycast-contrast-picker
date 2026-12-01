@@ -7,13 +7,15 @@ Pick both colors from anywhere on screen with the native macOS eyedropper. No co
 
 ## Commands
 
-| Command                   | What it does                                                                                               |
-| ------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| **Pick & Check Contrast** | Opens the eyedropper for the text color, then for the background, then shows the result. Give it a hotkey. |
-| **Check Contrast**        | Opens with typed colors, or with your last two copied colors. Shows a form when a color is missing.        |
-| **Pick Palette**          | Opens the eyedropper again and again. Click each color of your palette, then press Esc to see the matrix.  |
-| **Palette Matrix**        | Checks every text and background pair of 2 to 10 colors in one grid. Keeps your last palette.              |
-| **Check Color Blindness** | Shows two colors as people with protanopia, deuteranopia, tritanopia and achromatopsia see them.           |
+| Command                         | What it does                                                                                               |
+| ------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| **Pick & Check Contrast**       | Opens the eyedropper for the text color, then for the background, then shows the result. Give it a hotkey. |
+| **Check Region**                | Drag a box around text on the screen. The text color and the background are found for you.                 |
+| **Check Contrast**              | Opens with typed colors, or with your last two copied colors. Shows a form when a color is missing.        |
+| **Pick Palette**                | Opens the eyedropper again and again. Click each color of your palette, then press Esc to see the matrix.  |
+| **Palette Matrix**              | Checks every text and background pair of 2 to 10 colors in one grid. Keeps your last palette.              |
+| **Check Color Blindness**       | Shows two colors as people with protanopia, deuteranopia, tritanopia and achromatopsia see them.           |
+| **Generate Accessible Palette** | Builds a 50–950 scale around one color and shows which steps pass on white and black.                      |
 
 ## Result view
 
@@ -40,6 +42,24 @@ Pick both colors from anywhere on screen with the native macOS eyedropper. No co
 - A warning when two colors are hard to tell apart, so you do not use color alone to show a difference
 - Open it from a contrast result with `⌘⇧B`
 
+## Accessible palette
+
+- Your color stays exact as one step. The other steps keep its hue and follow a Tailwind-like lightness curve.
+- Each step shows its WCAG ratio on white and on black, and the guide tells you which steps are safe for text.
+- Copy as Tailwind v4 `@theme`, CSS variables, JSON or Tailwind v3 config (`⌘1` to `⌘4`), or one step (`⌘L`).
+- Pick the base color from the screen (`⌘F`).
+
+## Region check
+
+- Drag a box around some text. The most common color is the background. The text is the strongest common color on it.
+- Needs the Screen Recording permission for Raycast (System Settings → Privacy & Security).
+- For thin text, very small text or text on a photo, pick the two colors with Pick & Check Contrast instead.
+
+## Non-text contrast
+
+Every result also shows WCAG 1.4.11 (3:1) for icons, borders, focus rings and chart lines.
+Set **Primary Fix Target** to **WCAG Non-text** to get fixes for UI parts.
+
 ## Keyboard shortcuts
 
 | Shortcut            | Action                                          |
@@ -64,7 +84,7 @@ A transparent background is shown over white.
 
 ## Preferences
 
-- **Primary Fix Target**: WCAG AA (default), WCAG AAA or APCA
+- **Primary Fix Target**: WCAG AA (default), WCAG AAA, APCA or WCAG Non-text (3:1)
 - **Primary Copy Format**: the format that ↵ uses to copy the fix. HEX (default), OKLCH, RGB or Tailwind. `⌘1` to `⌘4` always use HEX, OKLCH, RGB and Tailwind.
 - **Prefill from clipboard**: on by default. Needs Raycast Clipboard History for older entries.
 

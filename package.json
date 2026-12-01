@@ -34,6 +34,13 @@
       "mode": "no-view"
     },
     {
+      "name": "check-region",
+      "title": "Check Region",
+      "subtitle": "Contrast Picker",
+      "description": "Drag a box around text on the screen. The text color and the background are found for you.",
+      "mode": "no-view"
+    },
+    {
       "name": "check-contrast",
       "title": "Check Contrast",
       "subtitle": "Contrast Picker",
