@@ -11,6 +11,9 @@ Pick both colors from anywhere on screen with the native macOS eyedropper. No co
 | ------------------------- | ---------------------------------------------------------------------------------------------------------- |
 | **Pick & Check Contrast** | Opens the eyedropper for the text color, then for the background, then shows the result. Give it a hotkey. |
 | **Check Contrast**        | Opens with typed colors, or with your last two copied colors. Shows a form when a color is missing.        |
+| **Pick Palette**          | Opens the eyedropper again and again. Click each color of your palette, then press Esc to see the matrix.  |
+| **Palette Matrix**        | Checks every text and background pair of 2 to 10 colors in one grid. Keeps your last palette.              |
+| **Check Color Blindness** | Shows two colors as people with protanopia, deuteranopia, tritanopia and achromatopsia see them.           |
 
 ## Result view
 
@@ -19,6 +22,23 @@ Pick both colors from anywhere on screen with the native macOS eyedropper. No co
 - A preview of the original pair and the suggested fix at your font size and weight
 - Fixes that keep the hue and only change OKLCH lightness: change the text color, the background, or both
 - A short explanation of the rules that apply to your text size
+
+## Palette Matrix
+
+- One grid for all pairs. Rows are the text color, columns are the background.
+- Each cell shows the WCAG ratio and the best level: AAA, AA, Large (AA for large text only) or Fail.
+- A list of the best pairs with APCA Lc, and a table of your colors with the nearest Tailwind class.
+- Open any pair in the full contrast result to get a fix (`⌘O`).
+- Show the whole matrix as seen with color blindness (`⌘⇧B`).
+- Add colors from the screen (`⌘N`, or `⌘⇧N` to pick until Esc), edit (`⌘E`) or remove (`⌃X`) colors.
+- Copy the passing pairs (`⌘⇧C`), the matrix as a Markdown table, or the colors.
+
+## Color blindness check
+
+- A preview of your pair for normal vision, protanopia, deuteranopia, tritanopia and achromatopsia
+- The WCAG ratio and APCA Lc for each vision type, checked against your fix target and font
+- A warning when two colors are hard to tell apart, so you do not use color alone to show a difference
+- Open it from a contrast result with `⌘⇧B`
 
 ## Keyboard shortcuts
 
@@ -31,6 +51,7 @@ Pick both colors from anywhere on screen with the native macOS eyedropper. No co
 | `⌘T`                | Swap colors                                     |
 | `⌘=` / `⌘⇧W`        | Font size / font weight                         |
 | `⌘E`                | Edit colors                                     |
+| `⌘⇧B`               | Check color blindness                           |
 | `⌘L`                | Copy another fix                                |
 | `⌘⇧C`               | Copy a plain-text report                        |
 
@@ -45,10 +66,11 @@ A transparent background is shown over white.
 
 - **Primary Fix Target**: WCAG AA (default), WCAG AAA or APCA
 - **Primary Copy Format**: the format that ↵ uses to copy the fix. HEX (default), OKLCH, RGB or Tailwind. `⌘1` to `⌘4` always use HEX, OKLCH, RGB and Tailwind.
-- **Prefill from clipboard**: on by default. Needs Raycast Clipboard History for the second-to-last entry.
+- **Prefill from clipboard**: on by default. Needs Raycast Clipboard History for older entries.
 
 ## Credits
 
 - APCA contrast and font lookup from [apca-w3](https://github.com/Myndex/apca-w3) (APCA 0.0.98G-4g, font table 0.1.7 G)
 - Color conversion by [Color.js](https://colorjs.io)
+- Color blindness simulation from Machado, Oliveira and Fernandes (2009)
 - Tailwind palette from [Tailwind CSS](https://tailwindcss.com) v4
