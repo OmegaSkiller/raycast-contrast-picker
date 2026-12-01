@@ -2,7 +2,7 @@
 export type PickTarget = "foreground" | "background" | "both";
 
 /** The result that opens after a pick. */
-export type PickFlow = "contrast" | "vision" | "matrix";
+export type PickFlow = "contrast" | "vision" | "matrix" | "palette";
 
 /** Data passed between the commands with `launchCommand`. */
 export type ContrastContext = {

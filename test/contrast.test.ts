@@ -112,3 +112,18 @@ describe("fixes", () => {
     expect(performance.now() - start).toBeLessThan(500);
   });
 });
+
+describe("WCAG 1.4.11 non-text contrast", () => {
+  it("needs 3:1 at any size", () => {
+    expect(passesTarget(c("#949494"), c("#ffffff"), "ui", 10, 100)).toBe(true); // 3.03:1
+    expect(passesTarget(c("#959595"), c("#ffffff"), "ui", 64, 900)).toBe(false); // 2.99:1
+    expect(analyze(c("#949494"), c("#ffffff"), 16, 400).ui).toBe(true);
+  });
+
+  it("finds a 3:1 fix", () => {
+    const fix = findFix(c("#cccccc"), c("#ffffff"), { target: "ui", mode: "foreground", sizePx: 16, weight: 400 });
+    expect(fix).toBeDefined();
+    expect(passesTarget(fix!.fg, fix!.bg, "ui", 16, 400)).toBe(true);
+    expect(fix!.ratio).toBeLessThan(3.2);
+  });
+});

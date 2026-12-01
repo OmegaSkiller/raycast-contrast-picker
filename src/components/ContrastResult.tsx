@@ -98,6 +98,9 @@ export default function ContrastResult(props: Props) {
             <PassTag text="Normal" pass={report.levels.aaaNormal} />
             <PassTag text="Large" pass={report.levels.aaaLarge} />
           </Detail.Metadata.TagList>
+          <Detail.Metadata.TagList title="Non-text · 1.4.11">
+            <PassTag text="UI 3:1" pass={report.ui} />
+          </Detail.Metadata.TagList>
           <Detail.Metadata.Separator />
           <Detail.Metadata.Label title="APCA Lc" text={`${formatLc(report.lc)} (${polarityLabel(report.lc)})`} />
           <Detail.Metadata.Label title={`Min Font · Weight ${font.weight}`} text={describeFont(report.apcaFont)} />

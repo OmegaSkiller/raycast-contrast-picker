@@ -5,6 +5,7 @@ const RESULT_COMMAND: Record<PickFlow, string> = {
   contrast: "check-contrast",
   vision: "color-blindness",
   matrix: "palette-matrix",
+  palette: "generate-palette",
 };
 
 /** Opens the result command of a flow with the given colors. */

@@ -96,6 +96,27 @@
           "required": false
         }
       ]
+    },
+    {
+      "name": "generate-palette",
+      "title": "Generate Accessible Palette",
+      "subtitle": "Contrast Picker",
+      "description": "Build a 50–950 palette around one color, see which steps pass on white and black, and copy it as Tailwind or CSS.",
+      "mode": "view",
+      "arguments": [
+        {
+          "name": "color",
+          "type": "text",
+          "placeholder": "Base Color",
+          "required": false
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "placeholder": "Name",
+          "required": false
+        }
+      ]
     }
   ],
   "preferences": [
@@ -118,6 +139,10 @@
         {
           "title": "APCA",
           "value": "apca"
+        },
+        {
+          "title": "WCAG Non-text (3:1)",
+          "value": "ui"
         }
       ]
     },

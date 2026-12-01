@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { RGB, toHex } from "./color";
 import { MatrixCell, PairLevel } from "./matrix";
+import { Swatch } from "./palette";
 
 const PREVIEW_DIR = join(environment.supportPath, "previews");
 const WIDTH = 640;
@@ -122,6 +123,36 @@ export function matrixImage(colors: RGB[], cells: (MatrixCell | undefined)[][], 
         );
       }),
     );
+    parts.push(`</g>`);
+    return parts.join("");
+  });
+}
+
+/** A strip of palette swatches with the step, hex and contrast on white (W) and black (B). */
+export function paletteImage(swatches: Swatch[]): string {
+  const column = 58;
+  const width = swatches.length * column;
+  const height = 168;
+  const name = `palette-${swatches.map((s) => toHex(s.rgb).slice(1)).join("")}`;
+  return svgImage(name, "Palette", width, height, () => {
+    const parts: string[] = [`<g font-family="${FONT}" text-anchor="middle">`];
+    swatches.forEach((swatch, i) => {
+      const x = i * column;
+      const hex = toHex(swatch.rgb);
+      const ink = swatch.onBlack >= swatch.onWhite ? "#000000" : "#ffffff";
+      const short = (ratio: number) => (Math.floor(ratio * 10) / 10).toFixed(1);
+      parts.push(
+        `<rect x="${x + 2}" y="2" width="${column - 4}" height="${height - 4}" rx="8" fill="${hex}" stroke="${swatch.base ? "#888" : "#8884"}" stroke-width="${swatch.base ? 3 : 1}" />`,
+        `<text x="${x + column / 2}" y="28" font-size="14" font-weight="700" fill="${ink}">${swatch.step}</text>`,
+        `<text x="${x + column / 2}" y="46" font-size="9" fill="${ink}">${hex.slice(1)}</text>`,
+        `<rect x="${x + 7}" y="${height - 62}" width="${column - 14}" height="24" rx="5" fill="#ffffff" />`,
+        `<text x="${x + column / 2}" y="${height - 46}" font-size="10" font-weight="600" fill="#404040"><tspan fill="${hex}">●</tspan> ${short(swatch.onWhite)}</text>`,
+        `<rect x="${x + 7}" y="${height - 34}" width="${column - 14}" height="24" rx="5" fill="#000000" />`,
+        `<text x="${x + column / 2}" y="${height - 18}" font-size="10" font-weight="600" fill="#d4d4d4"><tspan fill="${hex}">●</tspan> ${short(swatch.onBlack)}</text>`,
+      );
+      if (swatch.base)
+        parts.push(`<text x="${x + column / 2}" y="${height - 76}" font-size="9" fill="${ink}">base</text>`);
+    });
     parts.push(`</g>`);
     return parts.join("");
   });

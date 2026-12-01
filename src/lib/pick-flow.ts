@@ -44,6 +44,11 @@ async function pickPair(context: ContrastContext) {
 
 /** Escape during a single re-pick goes back to the result with the old colors. Escape in a full pick just stops. */
 async function cancelPair(pick: ContrastContext["pick"], kept: ContrastContext, flow: ContrastContext["flow"]) {
+  if (flow === "palette") {
+    if (kept.foreground) await openResult(kept, flow);
+    else await showHUD("Palette cancelled");
+    return;
+  }
   if (pick !== "both" && kept.foreground && kept.background) {
     await openResult(kept, flow);
     return;
