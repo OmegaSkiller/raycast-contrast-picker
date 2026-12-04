@@ -44,3 +44,14 @@ describe("palette matrix", () => {
     expect(colorsFromText("color: #111; background: #eee;")).toEqual(["#111", "#eee"]);
   });
 });
+
+describe("palette text", () => {
+  it("keeps commas inside color functions", () => {
+    expect(colorsFromText("rgb(255, 128, 0), #ffffff")).toEqual(["rgb(255, 128, 0)", "#ffffff"]);
+    expect(colorsFromText("hsl(10 50% 50%) white oklch(0.6 0.1 200 / 50%)")).toEqual([
+      "hsl(10 50% 50%)",
+      "white",
+      "oklch(0.6 0.1 200 / 50%)",
+    ]);
+  });
+});
