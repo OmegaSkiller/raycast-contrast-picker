@@ -94,3 +94,4 @@ A transparent background is shown over white.
 - Color conversion by [Color.js](https://colorjs.io)
 - Color blindness simulation from Machado, Oliveira and Fernandes (2009)
 - Tailwind palette from [Tailwind CSS](https://tailwindcss.com) v4
+- Result view inspired by [Contrast Lab](https://www.raycast.com/fracazo/contrast-lab) by fracazo
