@@ -54,4 +54,9 @@ describe("palette text", () => {
       "oklch(0.6 0.1 200 / 50%)",
     ]);
   });
+
+  it("reads color names and hex without # in a list", () => {
+    expect(colorsFromText("red; white")).toEqual(["red", "white"]);
+    expect(colorsFromText("2563eb ffffff")).toEqual(["2563eb", "ffffff"]);
+  });
 });
